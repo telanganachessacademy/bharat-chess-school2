@@ -1,0 +1,208 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Bharat Chess School Signature Theme: Bharat Royal Navy, Championship Gold, Saffron & India Green */
+  --background: #f8fafc;
+  --foreground: #06183b;
+  --card: #ffffff;
+  --card-foreground: #06183b;
+  --popover: #ffffff;
+  --popover-foreground: #06183b;
+  
+  /* Primary: Bharat Royal Navy Blue */
+  --primary: #0a235c;
+  --primary-foreground: #ffffff;
+  
+  /* Secondary: Championship Bharat Gold */
+  --secondary: #f5b81c;
+  --secondary-foreground: #06183b;
+  
+  /* Accent: Saffron & India Green */
+  --accent: #ff671f;
+  --accent-foreground: #ffffff;
+  
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #ffffff;
+  --ring: rgba(10, 35, 92, 0.4);
+  
+  --chart-1: #0a235c;
+  --chart-2: #f5b81c;
+  --chart-3: #046a38;
+  --chart-4: #ff671f;
+  --chart-5: #1d4ed8;
+  --radius: 0.85rem;
+}
+
+.dark {
+  --background: #030c1d;
+  --foreground: #f8fafc;
+  --card: #06183b;
+  --card-foreground: #f8fafc;
+  --popover: #06183b;
+  --popover-foreground: #f8fafc;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #f5b81c;
+  --secondary-foreground: #030c1d;
+  --accent: #ff671f;
+  --accent-foreground: #ffffff;
+  --muted: #0d2350;
+  --muted-foreground: #94a3b8;
+  --destructive: #f87171;
+  --destructive-foreground: #ffffff;
+  --border: #163268;
+  --input: #06183b;
+  --ring: rgba(37, 99, 235, 0.4);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground selection:bg-amber-100 selection:text-blue-950;
+  }
+}
+
+/* Custom Bharat Chess Brand Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+@keyframes bounce-gentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pulse-gold {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(245, 184, 28, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(245, 184, 28, 0.55);
+  }
+}
+
+@keyframes pulse-navy {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(10, 35, 92, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(10, 35, 92, 0.55);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-bounce-gentle {
+  animation: bounce-gentle 2.5s ease-in-out infinite;
+}
+
+.animate-pulse-gold {
+  animation: pulse-gold 2s ease-in-out infinite;
+}
+
+.animate-pulse-navy {
+  animation: pulse-navy 2s ease-in-out infinite;
+}
+
+/* Subtle Chessboard Background Utilities */
+.chess-pattern {
+  background-image: linear-gradient(45deg, #0a235c08 25%, transparent 25%), 
+                    linear-gradient(-45deg, #0a235c08 25%, transparent 25%), 
+                    linear-gradient(45deg, transparent 75%, #0a235c08 75%), 
+                    linear-gradient(-45deg, transparent 75%, #0a235c08 75%);
+  background-size: 32px 32px;
+  background-position: 0 0, 0 16px, 16px -16px, -16px 0px;
+}
+
+.chess-pattern-subtle {
+  background-image: radial-gradient(rgba(10, 35, 92, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #f5b81c 0%, #ffd700 50%, #d49504 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.navy-gradient-text {
+  background: linear-gradient(135deg, #06183b 0%, #0a235c 50%, #1d4ed8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tricolor-gradient-bar {
+  background: linear-gradient(90deg, #ff671f 0%, #ffffff 50%, #046a38 100%);
+}
+
+/* Hover effects */
+.hover-lift {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 35px -10px rgba(10, 35, 92, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #0a235c;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f5b81c;
+}
