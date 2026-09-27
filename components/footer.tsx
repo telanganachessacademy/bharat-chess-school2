@@ -13,7 +13,9 @@ import {
   ExternalLink,
   ChevronRight,
   ShieldCheck,
-  Crown,
+  Globe,
+  Building2,
+  Sparkles,
 } from "lucide-react";
 
 export function Footer() {
@@ -35,6 +37,41 @@ export function Footer() {
     { name: "Contact & Admissions", href: "/contact" },
   ];
 
+  const networkGroups = [
+    {
+      title: "Telangana Network",
+      tagline: "State & Regional Initiatives",
+      items: [
+        { name: "Telangana Chess Academy", url: "https://www.telanganachessacademy.com", displayUrl: "www.telanganachessacademy.com" },
+        { name: "Telangana Chess Institute", url: "https://www.telanganachessinstitute.com", displayUrl: "www.telanganachessinstitute.com" },
+        { name: "Telangana Chess School", url: "https://www.telanganachess.com", displayUrl: "www.telanganachess.com" },
+        { name: "Telangana Chess School", url: "https://www.telanganachessschool.com", displayUrl: "www.telanganachessschool.com" },
+        { name: "Telangana Chess Foundation", url: "https://www.telanganachessfoundation.com", displayUrl: "www.telanganachessfoundation.com" },
+        { name: "Telangana Sports Academy", url: "https://www.telanganasportsacademy.com", displayUrl: "www.telanganasportsacademy.com" },
+        { name: "Telangana Chess Centre", url: "https://www.telanganachesscentre.com", displayUrl: "www.telanganachesscentre.com" },
+      ],
+    },
+    {
+      title: "Bharat Network",
+      tagline: "National Chess Excellence",
+      items: [
+        { name: "Bharat Chess Academy", url: "https://www.bharatchessacademy.com", displayUrl: "www.bharatchessacademy.com" },
+        { name: "Bharat Chess School", url: "https://www.bharatchess.com", displayUrl: "www.bharatchess.com" },
+        { name: "Bharat Chess School", url: "https://www.bharatchessschool.com", displayUrl: "www.bharatchessschool.com" },
+        { name: "Bharat Chess Institute", url: "https://www.bharatchessinstitute.com", displayUrl: "www.bharatchessinstitute.com" },
+        { name: "Bharat Sports Academy", url: "https://www.bharatsportsacademy.com", displayUrl: "www.bharatsportsacademy.com" },
+      ],
+    },
+    {
+      title: "Hyderabad Network",
+      tagline: "Metro Chess Community",
+      items: [
+        { name: "Hyderabad Chess Institute", url: "https://www.hyderabadchessinstitute.com", displayUrl: "www.hyderabadchessinstitute.com" },
+        { name: "Hyderabad Chess Club", url: "https://www.hyderabadchessclub.com", displayUrl: "www.hyderabadchessclub.com" },
+      ],
+    },
+  ];
+
   return (
     <footer className="bg-[#040f26] text-slate-300 font-sans relative overflow-hidden border-t border-[#0d2350]">
       
@@ -48,6 +85,8 @@ export function Footer() {
       </div>
 
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 pt-16 pb-10 relative z-10">
+        
+        {/* Main Columns */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-10">
           
           {/* Column 1: Brand Info */}
@@ -162,8 +201,88 @@ export function Footer() {
 
         </div>
 
+        {/* Institutional Network Section */}
+        <div className="mt-14 pt-10 border-t border-slate-800/80">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400">
+                <Building2 className="w-4 h-4" />
+              </div>
+              <div>
+                <h3 className="text-sm sm:text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
+                  Our Institutional & Academy Network
+                  <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
+                </h3>
+                <p className="text-xs text-slate-400">Affiliated centers, academies, and foundational training networks</p>
+              </div>
+            </div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-slate-800 text-[11px] font-semibold text-slate-400 self-start sm:self-auto">
+              <Globe className="w-3.5 h-3.5 text-amber-400" />
+              <span>Statewide & National Network</span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {networkGroups.map((group, groupIdx) => (
+              <div 
+                key={groupIdx} 
+                className="bg-slate-900/60 border border-slate-800/90 rounded-2xl p-5 hover:border-amber-400/30 transition-all duration-300 backdrop-blur-sm"
+              >
+                <div className="flex items-center justify-between border-b border-slate-800/70 pb-3 mb-4">
+                  <div>
+                    <h4 className="text-xs font-black text-amber-400 uppercase tracking-widest">
+                      {group.title}
+                    </h4>
+                    <span className="text-[10px] font-medium text-slate-500">{group.tagline}</span>
+                  </div>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">
+                    {group.items.length} Centers
+                  </span>
+                </div>
+
+                <ul className="space-y-2.5">
+                  {group.items.map((item, itemIdx) => (
+                    <li key={itemIdx}>
+                      {item.url ? (
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/item flex items-center justify-between p-2.5 rounded-xl bg-slate-950/60 hover:bg-slate-800/80 border border-slate-800/60 hover:border-amber-400/40 transition-all text-xs"
+                        >
+                          <div className="flex items-center gap-2 min-w-0 pr-2">
+                            <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0 group-hover/item:scale-125 transition-transform" />
+                            <div className="truncate">
+                              <span className="font-bold text-slate-200 group-hover/item:text-amber-300 transition-colors block truncate">
+                                {item.name}
+                              </span>
+                              {item.displayUrl && (
+                                <span className="text-[10px] text-slate-500 group-hover/item:text-slate-400 transition-colors block truncate font-mono">
+                                  {item.displayUrl}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                          <ExternalLink className="w-3.5 h-3.5 text-slate-500 group-hover/item:text-amber-400 shrink-0 transition-transform group-hover/item:translate-x-0.5" />
+                        </a>
+                      ) : (
+                        <div className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-950/40 border border-slate-800/40 text-xs">
+                          <span className="w-1.5 h-1.5 rounded-full bg-slate-600 shrink-0" />
+                          <span className="font-semibold text-slate-300 truncate">
+                            {item.name}
+                          </span>
+                        </div>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Footer Bottom */}
-        <div className="border-t border-slate-900 mt-16 pt-8">
+        <div className="border-t border-slate-900 mt-14 pt-8">
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
             <p className="text-slate-500 text-xs font-semibold">
               © {new Date().getFullYear()} <span className="text-white font-bold">Bharat Chess School</span>. All rights reserved. Empowering strategic minds.
